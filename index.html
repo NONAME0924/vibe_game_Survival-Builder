@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="3D 生存建設遊戲 - 砍樹收集資源建設營地">
+    <meta name="theme-color" content="#0a1a0f">
+    <title>🌲 森林生存者 - 3D Survival Builder</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <h1>🌲 森林生存者</h1>
+        <p>載入中...</p>
+    </div>
+
+    <!-- Game Canvas -->
+    <canvas id="game-canvas"></canvas>
+
+    <!-- HUD Overlay -->
+    <div id="hud">
+        <!-- Resource Panel (Top Left) -->
+        <div id="resource-panel">
+            <div class="resource-item">
+                <span class="resource-icon">🪵</span>
+                <div>
+                    <div class="resource-label">木材</div>
+                    <div class="resource-value">
+                        <span id="wood-count">0</span>
+                    </div>
+                </div>
+            </div>
+            <div class="resource-item">
+                <span class="resource-icon">🪨</span>
+                <div>
+                    <div class="resource-label">石頭</div>
+                    <div class="resource-value">
+                        <span id="stone-count">0</span>
+                    </div>
+                </div>
+            </div>
+            <div class="resource-item resource-coin">
+                <span class="resource-icon">💰</span>
+                <div>
+                    <div class="resource-label">金幣</div>
+                    <div class="resource-value coin-value"><span id="coin-count">0</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Status Message (Center) -->
+        <div id="status-message"></div>
+
+        <!-- Action Indicator (Bottom Center) -->
+        <div id="action-indicator"></div>
+
+        <!-- Unlock Notification -->
+        <div id="unlock-notification">
+            <h2 id="unlock-title">🔓 新區域解鎖！</h2>
+            <p id="unlock-desc"></p>
+        </div>
+
+        <!-- Upgrade Button (Right side, only visible in camp) -->
+        <button id="upgrade-btn" style="display: none;">
+            <span>🛠️</span>
+            <span>升級</span>
+        </button>
+
+        <!-- Upgrade Panel -->
+        <div id="upgrade-panel">
+            <div class="upgrade-panel-header">
+                <h3>🛠️ 升級面板</h3>
+                <button id="upgrade-panel-close">✕</button>
+            </div>
+            <div id="upgrade-list"></div>
+        </div>
+
+        <!-- Mobile Joystick -->
+        <div id="joystick-zone">
+            <div id="joystick-base">
+                <div id="joystick-thumb"></div>
+            </div>
+        </div>
+
+        <!-- Controls Help (Desktop) -->
+        <div id="controls-help">
+            WASD / 方向鍵 移動<br>
+            靠近樹木自動砍伐<br>
+            🏗️ 擴建站：用木頭擴建圍牆<br>
+            💰 售賣站：賣木頭換金幣<br>
+            🛠️ 營地內可開啟升級面板
+        </div>
+    </div>
+
+    <!-- Three.js from CDN -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+        }
+    }
+    </script>
+
+    <!-- Game Modules -->
+    <script type="module" src="js/main.js"></script>
+</body>
+
+</html>
